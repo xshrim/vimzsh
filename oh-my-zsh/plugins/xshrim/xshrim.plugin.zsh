@@ -4441,6 +4441,6 @@ zle -N fzf-incremental-complete
 bindkey '^ ' fzf-incremental-complete
 
 #使用:<<' 注释内容 ' 的形式注释掉剩余内容
-:<<'
+: <<'END_COMMENT'
 
-'
+END_COMMENT
