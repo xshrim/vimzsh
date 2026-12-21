@@ -2347,6 +2347,20 @@ function ex() {
 }
 
 #########################################################################
+# 自动换源
+#########################################################################
+pm() {
+  if ! command -v reflector >/dev/null 2>&1; then
+    echo "reflector 未安装，正在安装..."
+    sudo pacman -Syu --needed reflector || return 1
+  fi
+
+  sudo reflector --protocol https --sort rate --latest 10 --fastest 2 --save /etc/pacman.d/mirrorlist || return 1
+
+  sudo pacman -Syy
+}
+
+#########################################################################
 # 批量重命名
 #########################################################################
 function rnm() {
