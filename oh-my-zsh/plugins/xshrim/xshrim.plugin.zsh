@@ -2355,8 +2355,14 @@ pm() {
     sudo pacman -Syu --needed reflector || return 1
   fi
 
-  sudo reflector --country China --protocol https --sort rate --latest 10 --fastest 2 --save /etc/pacman.d/mirrorlist || return 1
+  sudo reflector --country China --protocol https --sort rate --latest 10 --fastest 2 --download-timeout 15 --threads 2 --save /etc/pacman.d/mirrorlist || return 1
 
+  local mirrors=("${(@f)$(pacman-conf -r extra Server 2>/dev/null | head -n 2)}")
+  local url
+  for url in "${mirrors[@]}"; do
+    echo " ▶ ${url}"
+  done
+  
   sudo pacman -Syy
 }
 
