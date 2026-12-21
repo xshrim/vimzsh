@@ -2355,7 +2355,7 @@ pm() {
     sudo pacman -Syu --needed reflector || return 1
   fi
 
-  sudo reflector --protocol https --sort rate --latest 10 --fastest 2 --save /etc/pacman.d/mirrorlist || return 1
+  sudo reflector --country China --protocol https --sort rate --latest 10 --fastest 2 --save /etc/pacman.d/mirrorlist || return 1
 
   sudo pacman -Syy
 }
